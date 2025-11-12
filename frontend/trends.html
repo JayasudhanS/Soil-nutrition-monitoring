@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function(){
+        try {
+          var isAuth = localStorage.getItem('authenticated') === 'true';
+          var current = location.pathname.split('/').pop();
+          if (!isAuth && current !== 'auth.html') {
+            location.replace('auth.html');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Soil Nutrition Monitoring | Trends</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      .chart-container {
+        width: 100%;
+        height: 400px;
+        position: relative;
+        border-radius: 14px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        background-color: #E7D7C9;
+        background-image:
+          linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+        background-size: 24px 24px, 24px 24px;
+        margin-bottom: 2rem;
+      }
+
+      .chart-container canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+      }
+
+      #alerts p {
+        margin: 0.25rem 0;
+        padding: 0.5rem;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body data-page="trends">
+    <header class="sunrise">
+      <div class="container nav-wrap">
+        <div class="logo-title">
+          <span class="logo" aria-hidden="true">🌾</span>
+          <h1>Soil Nutrition Monitoring</h1>
+        </div>
+        <nav class="top-nav">
+          <a href="landing.html">Home</a>
+          <a href="index.html">Dashboard</a>
+          <a class="active" href="trends.html">Trends</a>
+          <a href="history.html">History</a>
+        </nav>
+        <div class="user-menu">
+          <button id="themeToggle" class="user-btn" title="Switch theme" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+            <span class="theme-label" style="margin-left:4px;">Dark</span>
+          </button>
+          <button class="user-btn" id="userBtnTrends" aria-haspopup="menu" aria-expanded="false">
+            <span class="user-avatar" aria-hidden="true">👤</span>
+            <span>Account</span>
+          </button>
+          <div class="user-dropdown" id="userDdTrends" role="menu" aria-label="User menu">
+            <button id="openProfileTrends" role="menuitem">Profile</button>
+            <div class="divider" aria-hidden="true"></div>
+            <button class="logout-action" role="menuitem">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="recommendations" style="margin-top:0.75rem;">
+        <h2>About Trends</h2>
+        <p>View live Temperature, Humidity, and Soil Moisture percentage data directly from the IoT sensors connected to your NodeMCU. This data updates automatically in real-time.</p>
+      </section>
+
+      <section class="charts">
+        <h2>Live Trends</h2>
+        <div class="chart-container soil-bg">
+          <canvas id="combinedChart"></canvas>
+        </div>
+      </section>
+
+      <section class="recommendations">
+        <h2>Insights</h2>
+        <div id="alerts"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Developed by Jayasudhan S</p>
+    </footer>
+
+    <script src="src/theme.js"></script>
+    <script src="src/app.js"></script>
+
+    <!-- Profile Panel -->
+    <aside class="profile-panel" id="profilePanelTrends" role="dialog" aria-modal="true" aria-labelledby="profileNameTrends">
+      <div class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">👤</div>
+        <div>
+          <div class="profile-name" id="profileNameTrends">Jayasudhan S</div>
+          <div class="profile-sub">View and manage your account</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- User Menu Script -->
+    <script>
+      (function(){
+        const btn = document.getElementById('userBtnTrends');
+        const dd = document.getElementById('userDdTrends');
+        const logout = dd?.querySelector('.logout-action');
+        const openProfile = document.getElementById('openProfileTrends');
+        const profilePanel = document.getElementById('profilePanelTrends');
+        if (!btn || !dd) return;
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = dd.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!dd.contains(e.target) && !btn.contains(e.target)) {
+            dd.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+          if (profilePanel && !profilePanel.contains(e.target) && e.target !== openProfile) {
+            profilePanel.classList.remove('open');
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            profilePanel?.classList.remove('open');
+          }
+        });
+
+        openProfile?.addEventListener('click', () => {
+          dd.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          profilePanel?.classList.add('open');
+        });
+
+        logout?.addEventListener('click', () => {
+          try { localStorage.removeItem('authenticated'); } catch(e) {}
+          location.replace('auth.html');
+        });
+      })();
+    </script>
+
+    <!-- ✅ Firebase + Chart.js Integration -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCaRWq7eo4Ozad3bMZalSsxXtzBBhHYSNU",
+        authDomain: "soil-nutrition-monitoring.firebaseapp.com",
+        databaseURL: "https://soil-nutrition-monitoring-default-rtdb.firebaseio.com/",
+        projectId: "soil-nutrition-monitoring",
+        storageBucket: "soil-nutrition-monitoring.appspot.com",
+        messagingSenderId: "637526378151",
+        appId: "1:637526378151:web:415809474ac65ce6647d82",
+        measurementId: "G-HKB5FRLZ6T"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+
+      const ctx = document.getElementById('combinedChart').getContext('2d');
+      const combinedChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            { label: 'Temperature (°C)', borderColor: '#8b5cf6', backgroundColor: '#8b5cf633', data: [], fill: true, tension: 0.3 },
+            { label: 'Humidity (%)', borderColor: '#3b82f6', backgroundColor: '#3b82f633', data: [], fill: true, tension: 0.3 },
+            { label: 'Soil Moisture (%)', borderColor: '#06b6d4', backgroundColor: '#06b6d433', data: [], fill: true, tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'top' }, title: { display: true, text: 'Live Environmental Trends' } },
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+
+      const tempRef = db.ref('/current/temperature');
+      const humRef = db.ref('/current/humidity');
+      const moistRef = db.ref('/current/moisture');
+
+      function addData(label, temp, hum, moist) {
+        if (combinedChart.data.labels.length > 10) {
+          combinedChart.data.labels.shift();
+          combinedChart.data.datasets.forEach(ds => ds.data.shift());
+        }
+        combinedChart.data.labels.push(label);
+        combinedChart.data.datasets[0].data.push(temp);
+        combinedChart.data.datasets[1].data.push(hum);
+        combinedChart.data.datasets[2].data.push(moist);
+        combinedChart.update();
+      }
+
+      function getTimeLabel() {
+        const now = new Date();
+        return now.toLocaleTimeString();
+      }
+
+      // Fetch data in real-time
+      function updateChart() {
+        tempRef.on('value', (tSnap) => {
+          const t = tSnap.val() || 0;
+          humRef.on('value', (hSnap) => {
+            const h = hSnap.val() || 0;
+            moistRef.on('value', (mSnap) => {
+              const m = mSnap.val() || 0;
+              addData(getTimeLabel(), t, h, m);
+            });
+          });
+        });
+      }
+
+      updateChart();
+    </script>
+  </body>
+</html>

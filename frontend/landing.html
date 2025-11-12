@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soil Nutrition Monitoring • Welcome</title>
+    <link rel="stylesheet" href="src/style.css">
+    <style>
+      :root {
+        --landing-radius: 18px;
+        --landing-shadow-lg: 0 24px 48px rgba(0,0,0,0.14);
+        --landing-shadow-md: 0 12px 28px rgba(0,0,0,0.12);
+      }
+      body { 
+        background: #ffffff; 
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header.sunrise { 
+        position: sticky; 
+        top: 0; 
+        z-index: 50; 
+        margin-bottom: 0;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero { 
+        width: 100%; 
+        max-width: none; 
+        margin: 0; 
+        padding: 0;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-card {
+        width: 100%;
+        max-width: 1200px;
+        height: calc(100vh - 80px); /* Account for header height */
+        display: grid; 
+        grid-template-columns: 1fr 1fr; 
+        gap: 0;
+        border-radius: var(--landing-radius); 
+        overflow: hidden;
+        box-shadow: var(--landing-shadow-lg);
+        background: linear-gradient(180deg, rgba(255,255,255,0.70), rgba(255,255,255,0.55));
+        border: 1px solid #e8e1d6;
+      }
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(40px, 6vw, 80px);
+        position: relative;
+      }
+      .hero-content::after {
+        content: ""; 
+        position: absolute; 
+        right: -60px; 
+        top: -60px; 
+        width: 220px; 
+        height: 220px; 
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(239,203,136,0.45), rgba(239,203,136,0.0) 70%);
+        filter: blur(4px); 
+        transform: rotate(25deg);
+        z-index: -1;
+      }
+      .hero-copy { 
+        max-width: 640px; 
+        display: grid; 
+        gap: 16px; 
+      }
+      .hero h1 { 
+        margin: 0; 
+        font-size: clamp(32px, 4.4vw, 44px); 
+        line-height: 1.15; 
+        font-weight: 800; 
+      }
+      .hero p { 
+        color: #4b5563; 
+        font-size: clamp(16px, 2.2vw, 18px); 
+        font-weight: 500; 
+      }
+      .chips { 
+        display: flex; 
+        gap: 12px; 
+        margin-top: 6px; 
+        flex-wrap: wrap; 
+      }
+      .chip { 
+        padding: 10px 14px; 
+        border-radius: 999px; 
+        font-size: 12px; 
+        color: #374151; 
+        border: 1px solid #e5e7eb; 
+        background: #fff; 
+        box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset; 
+      }
+      .hero-ctas { 
+        margin-top: 6px; 
+        display: flex; 
+        gap: 12px; 
+        flex-wrap: wrap; 
+      }
+      .btn-pill { 
+        border: none; 
+        padding: 12px 18px; 
+        border-radius: 999px; 
+        font-weight: 800; 
+        cursor: pointer; 
+        transition: transform .08s ease, box-shadow .2s ease, filter .15s ease; 
+      }
+      .btn-primary { 
+        background: #8b5cf6; 
+        color: #fff; 
+        box-shadow: var(--landing-shadow-md); 
+      }
+      .btn-primary:hover { 
+        filter: brightness(0.95); 
+        transform: translateY(-1px); 
+      }
+      .btn-ghost { 
+        background: #ffffff; 
+        color: #1f2937; 
+        border: 1px solid #e5e7eb; 
+      }
+      .btn-ghost:hover { 
+        background: #eef2ff; 
+        transform: translateY(-1px); 
+      }
+      .hero-illustration { 
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.45));
+        display: grid; 
+        place-items: center; 
+        position: relative; 
+        overflow: hidden;
+      }
+      .hero-illustration img { 
+        width: 100%; 
+        height: 100%; 
+        display: block; 
+        object-fit: cover; 
+        transition: filter .25s ease; 
+        filter: saturate(0.95) brightness(0.92); 
+      }
+      /* Subtle dark overlay for better readability in dark mode */
+      .hero-illustration::before { 
+        content: ""; 
+        position: absolute; 
+        inset: 0; 
+        pointer-events: none; 
+        background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.08)); 
+      }
+
+      .features { 
+        width: 100%; 
+        max-width: none; 
+        margin: 0; 
+        padding: 0 16px 28px; 
+      }
+      .features-grid { 
+        display: grid; 
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 18px; 
+      }
+      .feature-card { 
+        background: #fff; 
+        border-radius: 16px; 
+        padding: 18px; 
+        box-shadow: var(--landing-shadow-md); 
+        display: grid; 
+        gap: 10px; 
+      }
+      .feature-icon { 
+        font-size: 28px; 
+      }
+      .feature-title { 
+        font-weight: 800; 
+        color: #0f172a; 
+        font-size: 18px; 
+      }
+      .feature-text { 
+        color: #4b5563; 
+      }
+
+      .bands { 
+        display: grid; 
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 14px; 
+        margin-top: 8px; 
+      }
+      .band { 
+        background: var(--soil-100); 
+        border-radius: 12px; 
+        padding: 10px 12px; 
+        border: 1px solid #e5e7eb; 
+      }
+
+      .cta-section { 
+        width: 100%; 
+        max-width: none; 
+        margin: 6px 0 28px; 
+        padding: 0 16px; 
+      }
+      .cta-card { 
+        background: linear-gradient(180deg, rgba(255,255,255,0.70), rgba(255,255,255,0.55)); 
+        border-radius: 16px; 
+        box-shadow: var(--landing-shadow-lg); 
+        padding: 18px; 
+        display: grid; 
+        align-items: center; 
+        grid-template-columns: 1.4fr 0.6fr; 
+        gap: 12px; 
+      }
+      .cta-card h3 { 
+        margin: 0; 
+      }
+      .cta-card .cta-btns { 
+        justify-self: end; 
+        display: flex; 
+        gap: 10px; 
+      }
+
+      .topbar { 
+        background: transparent; 
+      }
+
+      footer { 
+        background: transparent; 
+        color: #1f2937; 
+        text-shadow: 0 1px 0 rgba(255,255,255,0.5); 
+        margin-top: auto;
+      }
+
+      /* Dark Theme */
+      body.theme-dark .hero h1 { 
+        color: #e5e7eb; 
+      }
+      body.theme-dark .hero p { 
+        color: #cbd5e1; 
+      }
+      body.theme-dark .hero-card { 
+        background: linear-gradient(180deg, rgba(17,24,39,0.85), rgba(17,24,39,0.70)); 
+        border: 1px solid #1f2937; 
+        box-shadow: 0 12px 28px rgba(2,6,23,0.45); 
+      }
+      body.theme-dark .hero-illustration { 
+        border-color: #1f2937; 
+        box-shadow: 0 12px 28px rgba(2,6,23,0.45); 
+      }
+      body.theme-dark .hero-illustration img { 
+        filter: saturate(0.8) brightness(0.7) contrast(1.05); 
+      }
+      body.theme-dark .hero-illustration::before { 
+        background: linear-gradient(180deg, rgba(2,6,23,0.25), rgba(2,6,23,0.45)); 
+      }
+      body.theme-dark .chip { 
+        color: #e5e7eb; 
+        border-color: #334155; 
+        background: #0f172a; 
+      }
+      body.theme-dark .feature-card { 
+        background: #0f172a; 
+        border: 1px solid #1f2937; 
+      }
+      body.theme-dark .feature-title { 
+        color: #e5e7eb; 
+      }
+      body.theme-dark .feature-text { 
+        color: #cbd5e1; 
+      }
+      body.theme-dark .band { 
+        background: #0f172a; 
+        border-color: #1f2937; 
+        color: #cbd5e1; 
+      }
+      body.theme-dark .cta-card { 
+        background: linear-gradient(180deg, rgba(17,24,39,0.85), rgba(17,24,39,0.65)); 
+        border: 1px solid #1f2937; 
+      }
+      body.theme-dark .btn-primary { 
+        background: #8b5cf6; 
+        color: #fff; 
+      }
+      body.theme-dark .btn-ghost { 
+        background: transparent; 
+        color: #e5e7eb; 
+        border: 1px solid #334155; 
+      }
+      body.theme-dark .btn-ghost:hover { 
+        background: #1f2937; 
+      }
+
+      @media (max-width: 980px) {
+        .hero-card { 
+          grid-template-columns: 1fr; 
+          height: auto;
+          min-height: 100vh;
+        }
+        .hero-content { 
+          padding: clamp(40px, 6vw, 60px);
+        }
+        .hero-illustration { 
+          height: 400px;
+        }
+      }
+      @media (max-width: 860px) {
+        .features-grid { 
+          grid-template-columns: 1fr; 
+        }
+      }
+      @media (max-width: 600px) {
+        .hero h1 { 
+          font-size: clamp(28px, 8vw, 36px); 
+        }
+        .hero-illustration { 
+          height: 300px;
+        }
+        * { 
+          animation: none !important; 
+          transition: none !important; 
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sunrise topbar">
+      <div class="container nav-wrap" role="navigation" aria-label="Top Navigation">
+        <div class="logo-title">
+          <span class="logo" aria-hidden="true">🌾</span>
+            <h1>Soil Nutrition Monitoring</h1>
+        </div>
+        <nav class="top-nav">
+          <a class="active" href="landing.html"><span class="nav-ic" aria-hidden="true"></span>Home</a>
+          <a href="index.html"><span class="nav-ic" aria-hidden="true"></span>Dashboard</a>
+          <a href="trends.html"><span class="nav-ic" aria-hidden="true"></span>Trends</a>
+          <a href="history.html"><span class="nav-ic" aria-hidden="true"></span>History</a>
+        </nav>
+        <div class="user-menu">
+          <button id="themeToggle" class="user-btn" title="Switch theme" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+          </button>
+          <a class="user-btn" href="auth.html" aria-label="Account">👤 <span style="margin-left:6px;">Account</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-copy">
+              <h1 id="heroTitle">Welcome to Soil Nutrition Monitoring</h1>
+              <p>Log in or create your account to access live moisture, nutrient trends, and smart tips—designed to help your crops thrive.</p>
+              <div class="chips" aria-hidden="true">
+                <span class="chip">Live moisture</span>
+                <span class="chip">Nutrient trends</span>
+                <span class="chip">Smart tips</span>
+              </div>
+              <div class="hero-ctas">
+                <a href="auth.html" class="btn-pill btn-primary">Login</a>
+                <a href="auth.html" class="btn-pill btn-ghost">Sign Up</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <img src="src/assets/land.jpg" alt="Field landscape representing Soil Nutrition Monitoring" />
+          </div>
+        </div>
+      </section>
+
+      <section id="learn-more" class="features" aria-labelledby="featuresTitle">
+        <h2 id="featuresTitle">What you can do</h2>
+        <div class="features-grid">
+          <article class="feature-card" aria-labelledby="f1">
+            <div class="feature-icon" aria-hidden="true">💧</div>
+            <div class="feature-title" id="f1">Real-time Moisture</div>
+            <div class="feature-text">Monitor soil moisture live and make timely irrigation decisions with confidence.</div>
+            <div class="bands">
+              <div class="band">Live gauges</div>
+              <div class="band">Smart thresholds</div>
+              <div class="band">Alerts</div>
+            </div>
+          </article>
+          <article class="feature-card" aria-labelledby="f2">
+            <div class="feature-icon" aria-hidden="true">🧪</div>
+            <div class="feature-title" id="f2">Nutrient Overview</div>
+            <div class="feature-text">See trends and patterns to understand nutrient availability and balance over time.</div>
+            <div class="bands">
+              <div class="band">Trends</div>
+              <div class="band">Charts</div>
+              <div class="band">Exports</div>
+            </div>
+          </article>
+          <article class="feature-card" aria-labelledby="f3">
+            <div class="feature-icon" aria-hidden="true">💡</div>
+            <div class="feature-title" id="f3">Smart Tips</div>
+            <div class="feature-text">Actionable recommendations based on conditions to help keep your crop in the sweet spot.</div>
+            <div class="bands">
+              <div class="band">Best practices</div>
+              <div class="band">Adaptive</div>
+              <div class="band">Friendly UX</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-section" aria-labelledby="ctaTitle">
+        <div class="cta-card">
+          <div>
+            <h3 id="ctaTitle">Ready to grow smarter?</h3>
+            <p>Jump into your dashboard to see live readings or explore trends and history to plan ahead.</p>
+          </div>
+          <div class="cta-btns">
+            <a href="auth.html" class="btn-pill btn-primary">Create Account</a>
+            <a href="index.html" class="btn-pill btn-ghost">View Dashboard</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Developed by Jayasudhan S</p>
+    </footer>
+    <script src="src/theme.js"></script>
+  </body>
+</html>

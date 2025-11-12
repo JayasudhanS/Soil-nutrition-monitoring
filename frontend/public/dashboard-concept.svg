@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="Dashboard concept UI with natural palette and rounded cards">
+  <defs>
+    <linearGradient id="bgGrad4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf3ee"/>
+      <stop offset="100%" stop-color="#e6efe9"/>
+    </linearGradient>
+    <style>
+      .card { rx:20; ry:20; }
+      .btn { rx:12; ry:12; }
+      .title { fill:#22372f; font: 28px 'Segoe UI', sans-serif; font-weight:700; }
+      .muted { fill:#5b6b66; font: 16px 'Segoe UI', sans-serif; }
+      .nav { fill:#ffffff; rx:18; ry:18; }
+      .label { fill:#355a4b; font: 14px 'Segoe UI', sans-serif; font-weight:600; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bgGrad4)"/>
+
+  <!-- Top navigation bar -->
+  <g transform="translate(40,30)">
+    <rect class="nav" x="0" y="0" width="1360" height="72" fill="#ffffff"/>
+    <text x="24" y="44" class="title">Soil Nutrition Monitoring</text>
+    <!-- nav buttons -->
+    <rect x="1160" y="16" width="90" height="40" fill="#e8efeb" class="btn"/>
+    <text x="1205" y="42" text-anchor="middle" fill="#355a4b" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Trends</text>
+    <rect x="1260" y="16" width="90" height="40" fill="#56a889" class="btn"/>
+    <text x="1305" y="42" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Logout</text>
+  </g>
+
+  <!-- Sidebar -->
+  <g transform="translate(40,120)">
+    <rect x="0" y="0" width="260" height="740" fill="#ffffff" class="card"/>
+    <text x="20" y="40" class="label">Navigation</text>
+    <rect x="16" y="64" width="228" height="44" fill="#e8efeb" class="btn"/>
+    <text x="130" y="92" text-anchor="middle" fill="#355a4b" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Dashboard</text>
+
+    <rect x="16" y="118" width="228" height="44" fill="#ffffff" stroke="#d7e1db" class="btn"/>
+    <text x="130" y="146" text-anchor="middle" fill="#355a4b" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Trends</text>
+
+    <rect x="16" y="172" width="228" height="44" fill="#ffffff" stroke="#d7e1db" class="btn"/>
+    <text x="130" y="200" text-anchor="middle" fill="#355a4b" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">History</text>
+  </g>
+
+  <!-- Content area -->
+  <g transform="translate(320,120)">
+    <!-- Row 1 cards -->
+    <g>
+      <rect x="0" y="0" width="340" height="180" fill="#ffffff" class="card"/>
+      <text x="24" y="40" class="label">Soil Moisture</text>
+      <text x="24" y="90" class="title">46%</text>
+      <rect x="24" y="120" width="292" height="14" fill="#e8efeb" rx="7" ry="7"/>
+      <rect x="24" y="120" width="160" height="14" fill="#56a889" rx="7" ry="7"/>
+    </g>
+    <g>
+      <rect x="360" y="0" width="340" height="180" fill="#ffffff" class="card"/>
+      <text x="384" y="40" class="label">Temperature</text>
+      <text x="384" y="90" class="title">29°C</text>
+      <rect x="384" y="120" width="292" height="14" fill="#e8efeb" rx="7" ry="7"/>
+      <rect x="384" y="120" width="180" height="14" fill="#f0b264" rx="7" ry="7"/>
+    </g>
+    <g>
+      <rect x="720" y="0" width="340" height="180" fill="#ffffff" class="card"/>
+      <text x="744" y="40" class="label">Humidity</text>
+      <text x="744" y="90" class="title">62%</text>
+      <rect x="744" y="120" width="292" height="14" fill="#e8efeb" rx="7" ry="7"/>
+      <rect x="744" y="120" width="210" height="14" fill="#6bb3da" rx="7" ry="7"/>
+    </g>
+
+    <!-- Row 2: chart card -->
+    <g>
+      <rect x="0" y="200" width="700" height="300" fill="#ffffff" class="card"/>
+      <text x="24" y="240" class="label">Soil Metrics (Last 24h)</text>
+      <!-- simple faux chart lines -->
+      <polyline points="40,460 120,420 200,440 280,410 360,430 440,420 520,440 600,415 680,430" fill="none" stroke="#6bb3da" stroke-width="3"/>
+      <polyline points="40,470 120,450 200,455 280,445 360,448 440,440 520,446 600,438 680,444" fill="none" stroke="#56a889" stroke-width="3"/>
+    </g>
+
+    <!-- Row 2: recommendations card -->
+    <g>
+      <rect x="720" y="200" width="340" height="300" fill="#ffffff" class="card"/>
+      <text x="744" y="240" class="label">Recommendations</text>
+      <text x="744" y="280" class="muted">• Moisture is moderate. Irrigate lightly in the evening.</text>
+      <text x="744" y="314" class="muted">• Temperature is stable. No action required.</text>
+      <text x="744" y="348" class="muted">• Humidity slightly low; consider mulching.</text>
+      <rect x="744" y="380" width="140" height="40" fill="#56a889" class="btn"/>
+      <text x="814" y="406" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Apply</text>
+    </g>
+
+    <!-- Row 3: nutrient cards -->
+    <g>
+      <rect x="0" y="520" width="340" height="180" fill="#ffffff" class="card"/>
+      <text x="24" y="560" class="label">Nitrogen (N)</text>
+      <text x="24" y="610" class="title">Adequate</text>
+    </g>
+    <g>
+      <rect x="360" y="520" width="340" height="180" fill="#ffffff" class="card"/>
+      <text x="384" y="560" class="label">Phosphorus (P)</text>
+      <text x="384" y="610" class="title">Low</text>
+    </g>
+    <g>
+      <rect x="720" y="520" width="340" height="180" fill="#ffffff" class="card"/>
+      <text x="744" y="560" class="label">Potassium (K)</text>
+      <text x="744" y="610" class="title">Optimal</text>
+    </g>
+  </g>
+</svg>

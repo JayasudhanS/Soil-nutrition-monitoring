@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Nutrition Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>🌱 Soil Nutrition Monitoring System</h1>
+    </header>
+
+    <main>
+        <section class="dashboard">
+            <h2>Live Sensor Data</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🌡️ Temperature</h3>
+                    <p id="temperature">--°C</p>
+                </div>
+                <div class="card">
+                    <h3>💧 Humidity</h3>
+                    <p id="humidity">--%</p>
+                </div>
+                <div class="card">
+                    <h3>🌱 Soil Moisture</h3>
+                    <p id="moisture">--%</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts">
+            <h2>Trends</h2>
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="humidityChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="moistureChart"></canvas>
+            </div>
+        </section>
+
+        <section class="recommendations">
+            <h2>🌱 Recommendations</h2>
+            <div id="alerts"></div>
+        </section>
+
+        <section class="history">
+            <h2>📜 History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Moisture</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed by Jayasudhan S</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

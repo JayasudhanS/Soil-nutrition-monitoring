@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="Login page mockup with nature-themed art and right-side login panel">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf3ee"/>
+      <stop offset="100%" stop-color="#e6efe9"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7fc8a9"/>
+      <stop offset="100%" stop-color="#4da38a"/>
+    </linearGradient>
+    <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9c7a2"/>
+      <stop offset="100%" stop-color="#b99a6b"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe6ef"/>
+      <stop offset="100%" stop-color="#b9d6e2"/>
+    </linearGradient>
+    <style>
+      .panel { rx:24; ry:24; }
+      .chip { rx:14; ry:14; }
+      .btn { rx:12; ry:12; }
+      .muted { fill:#7c8a8f; font: 18px 'Segoe UI', sans-serif; }
+      .title { fill:#22372f; font: 32px 'Segoe UI', sans-serif; font-weight:700; }
+      .label { fill:#50615c; font: 16px 'Segoe UI', sans-serif; }
+    </style>
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="1440" height="900" fill="url(#bgGrad)"/>
+
+  <!-- Left illustrative section -->
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="900" height="900" fill="url(#skyGrad)"/>
+    <!-- organic flowing layers resembling hills/soil -->
+    <path d="M0,620 C220,560 320,600 480,620 C680,645 790,600 900,590 L900,900 L0,900 Z" fill="url(#soilGrad)" opacity="0.9"/>
+    <path d="M0,680 C200,640 360,700 520,720 C720,750 820,720 900,710 L900,900 L0,900 Z" fill="#a78452" opacity="0.7"/>
+    <path d="M0,740 C260,720 380,770 560,790 C760,820 840,785 900,780 L900,900 L0,900 Z" fill="#8b6a3f" opacity="0.6"/>
+
+    <!-- abstract leaf/veins -->
+    <g opacity="0.85">
+      <path d="M140,260 C240,140 420,120 560,200 C700,280 760,420 720,520" fill="none" stroke="#79c1a3" stroke-width="6" stroke-linecap="round"/>
+      <path d="M210,300 C330,210 470,210 600,280" fill="none" stroke="#5bae92" stroke-width="4" stroke-linecap="round"/>
+      <path d="M270,360 C380,300 520,320 630,370" fill="none" stroke="#4da38a" stroke-width="3" stroke-linecap="round"/>
+      <!-- leaf shapes -->
+      <ellipse cx="360" cy="260" rx="90" ry="140" fill="url(#leafGrad)" opacity="0.25"/>
+      <ellipse cx="520" cy="320" rx="70" ry="110" fill="url(#leafGrad)" opacity="0.22"/>
+      <ellipse cx="260" cy="340" rx="60" ry="100" fill="url(#leafGrad)" opacity="0.18"/>
+    </g>
+
+    <!-- Title/strapline -->
+    <text x="80" y="120" class="title">Soil Nutrition Monitoring</text>
+    <text x="80" y="156" class="muted">Understand your field at a glance</text>
+  </g>
+
+  <!-- Right login panel -->
+  <g transform="translate(940,100)">
+    <rect x="0" y="0" width="440" height="700" fill="#ffffff" class="panel"/>
+    <text x="40" y="70" class="title">Welcome back</text>
+
+    <g transform="translate(40,120)">
+      <text x="0" y="0" class="label">Username or Email</text>
+      <rect x="0" y="16" width="360" height="48" fill="#f2f5f3" stroke="#d7e1db" class="chip"/>
+
+      <text x="0" y="96" class="label">Password</text>
+      <rect x="0" y="112" width="360" height="48" fill="#f2f5f3" stroke="#d7e1db" class="chip"/>
+
+      <rect x="0" y="188" width="160" height="48" fill="#56a889" class="btn"/>
+      <text x="24" y="220" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Log In</text>
+
+      <rect x="184" y="188" width="176" height="48" fill="#e8efeb" stroke="#d7e1db" class="btn"/>
+      <text x="200" y="220" fill="#355a4b" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">New here? Sign Up</text>
+
+      <text x="0" y="266" class="muted">By continuing you agree to our terms and privacy policy</text>
+    </g>
+
+    <!-- subtle decoration on panel top-right -->
+    <circle cx="380" cy="40" r="10" fill="#a6d6c1"/>
+    <circle cx="404" cy="40" r="6" fill="#d6efe3"/>
+  </g>
+</svg>

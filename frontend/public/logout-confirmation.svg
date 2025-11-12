@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="Logout confirmation page with friendly message and two buttons">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf3ee"/>
+      <stop offset="100%" stop-color="#e6efe9"/>
+    </linearGradient>
+    <linearGradient id="leafGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7fc8a9"/>
+      <stop offset="100%" stop-color="#4da38a"/>
+    </linearGradient>
+    <style>
+      .panel { rx:28; ry:28; }
+      .btn { rx:14; ry:14; }
+      .title { fill:#22372f; font: 34px 'Segoe UI', sans-serif; font-weight:700; text-anchor: middle; }
+      .muted { fill:#5b6b66; font: 18px 'Segoe UI', sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bgGrad3)"/>
+
+  <!-- Soft abstract background circles -->
+  <circle cx="280" cy="220" r="120" fill="#a6d6c1" opacity="0.25"/>
+  <circle cx="1180" cy="200" r="90" fill="#cfe6ef" opacity="0.35"/>
+  <circle cx="200" cy="720" r="140" fill="#b99a6b" opacity="0.15"/>
+
+  <!-- Center panel -->
+  <g transform="translate(420,200)">
+    <rect x="0" y="0" width="600" height="500" fill="#ffffff" class="panel"/>
+
+    <text x="300" y="120" class="title">You have been logged out successfully</text>
+    <text x="300" y="160" class="muted">Thank you for using Soil Nutrition Monitoring</text>
+
+    <!-- buttons -->
+    <g transform="translate(120,320)">
+      <rect x="0" y="0" width="180" height="54" fill="#56a889" class="btn"/>
+      <text x="90" y="34" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Log In Again</text>
+
+      <rect x="220" y="0" width="200" height="54" fill="#e8efeb" stroke="#d7e1db" class="btn"/>
+      <text x="320" y="34" fill="#355a4b" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Go to Homepage</text>
+    </g>
+
+    <!-- leaf motif -->
+    <ellipse cx="520" cy="80" rx="28" ry="44" fill="url(#leafGrad3)" opacity="0.4"/>
+    <ellipse cx="540" cy="90" rx="16" ry="28" fill="url(#leafGrad3)" opacity="0.3"/>
+  </g>
+</svg>

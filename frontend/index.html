@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function(){
+        try {
+          var isAuth = localStorage.getItem('authenticated') === 'true';
+          var current = location.pathname.split('/').pop();
+          if (!isAuth && current !== 'auth.html') {
+            location.replace('auth.html');
+          }
+        } catch (e) {
+        }
+      })();
+    </script>
+    <title>Soil Nutrition Monitoring | Dashboard</title>
+    <link rel="stylesheet" href="src/style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <header class="sunrise">
+        <div class="container nav-wrap">
+          <div class="logo-title">
+            <span class="logo" aria-hidden="true">🌾</span>
+            <h1>Soil Nutrition Monitoring</h1>
+          </div>
+          <nav class="top-nav">
+            <a href="landing.html"><span class="nav-ic" aria-hidden="true"></span>Home</a>
+            <a class="active" href="index.html"><span class="nav-ic" aria-hidden="true"></span>Dashboard</a>
+            <a href="trends.html"><span class="nav-ic" aria-hidden="true"></span>Trends</a>
+            <a href="history.html"><span class="nav-ic" aria-hidden="true"></span>History</a>
+          </nav>
+          <div class="user-menu">
+            <button id="themeToggle" class="user-btn" title="Switch theme" aria-pressed="false">
+              <span class="theme-icon" aria-hidden="true">🌙</span>
+            </button>
+            <button class="user-btn" id="userBtnIndex" aria-haspopup="menu" aria-expanded="false">
+              <span class="user-avatar" aria-hidden="true">👤</span>
+              <span>Account</span>
+            </button>
+            <div class="user-dropdown" id="userDdIndex" role="menu" aria-label="User menu">
+              <button id="openProfileIndex" role="menuitem">Profile</button>
+              <div class="divider" aria-hidden="true"></div>
+              <button class="logout-action" role="menuitem">Logout</button>
+            </div>
+          </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="dashboard">
+            <h2>Live Summary</h2>
+            <div class="gauges">
+              <div class="gauge-card" id="tempGauge">
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 120 120" class="gauge-svg">
+                    <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+                    <circle class="gauge-progress temp" cx="60" cy="60" r="52" stroke-linecap="round"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <div class="icon" aria-hidden="true">🌡️</div>
+                    <div class="value" id="temperature">--°C</div>
+                    <div class="label">Temperature</div>
+                    <span class="badge" id="tempBadge"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gauge-card" id="humGauge">
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 120 120" class="gauge-svg">
+                    <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+                    <circle class="gauge-progress humidity" cx="60" cy="60" r="52" stroke-linecap="round"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <div class="icon" aria-hidden="true">💧</div>
+                    <div class="value" id="humidity">--%</div>
+                    <div class="label">Humidity</div>
+                    <span class="badge" id="humBadge"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gauge-card" id="moistGauge">
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 120 120" class="gauge-svg">
+                    <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+                    <circle class="gauge-progress moisture" cx="60" cy="60" r="52" stroke-linecap="round"/>
+                  </svg>
+                  <div class="gauge-center">
+                    <div class="icon" aria-hidden="true">🌱</div>
+                    <div class="value" id="moisture">--%</div>
+                    <div class="label">Soil Moisture</div>
+                    <span class="badge" id="moistBadge"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </section>
+
+        <section class="recommendations">
+            <h2>🌱 Recommendations</h2>
+            <div id="alerts"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed by JS</p>
+    </footer>
+
+    <button id="fab" class="fab" title="Options">☰</button>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h3>Options</h3>
+        <button id="closeSidebar" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="sidebar-content">
+        <section>
+          <h4>Thresholds</h4>
+          <div class="form-row"><label>Moisture low (%)</label><input type="number" id="moistThreshold" min="0" max="100" value="30"></div>
+          <div class="form-row"><label>Temp high (°C)</label><input type="number" id="tempThreshold" min="0" max="100" value="35"></div>
+          <div class="form-row"><label>Humidity low (%)</label><input type="number" id="humThreshold" min="0" max="100" value="40"></div>
+          <button id="saveThresholds" class="primary">Save</button>
+        </section>
+        <section>
+          <h4>Pages</h4>
+          <a href="trends.html" class="link">Open Trends</a>
+          <a href="history.html" class="link">Open History</a>
+        </section>
+      </div>
+    </aside>
+
+    <script src="src/theme.js"></script>
+    <script src="src/app.js"></script>
+    <aside class="profile-panel" id="profilePanelIndex" role="dialog" aria-modal="true" aria-labelledby="profileNameIndex">
+      <div class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">👤</div>
+        <div>
+          <div class="profile-name" id="profileNameIndex">Jayasudhan S</div>
+          <div class="profile-sub">View and manage your account</div>
+        </div>
+      </div>
+    </aside>
+    <script>
+      (function(){
+        const btn = document.getElementById('userBtnIndex');
+        const dd = document.getElementById('userDdIndex');
+        const logout = dd?.querySelector('.logout-action');
+        const openProfile = document.getElementById('openProfileIndex');
+        const profilePanel = document.getElementById('profilePanelIndex');
+        if (!btn || !dd) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = dd.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!dd.contains(e.target) && !btn.contains(e.target)) {
+            dd.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+          if (profilePanel && !profilePanel.contains(e.target) && e.target !== openProfile) {
+            profilePanel.classList.remove('open');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            dd.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            profilePanel?.classList.remove('open');
+          }
+        });
+        let profileTimer;
+        const scheduleProfileClose = () => {
+          clearTimeout(profileTimer);
+          profileTimer = setTimeout(() => profilePanel?.classList.remove('open'), 5000);
+        };
+        const closeProfileOnInteract = () => { profilePanel?.classList.remove('open'); cleanupProfileListeners(); };
+        const cleanupProfileListeners = () => {
+          window.removeEventListener('scroll', closeProfileOnInteract, true);
+          window.removeEventListener('pointerdown', closeProfileOnInteract, true);
+          window.removeEventListener('keydown', closeProfileOnInteract, true);
+          window.removeEventListener('wheel', closeProfileOnInteract, true);
+        };
+        const addProfileListeners = () => {
+          cleanupProfileListeners();
+          window.addEventListener('scroll', closeProfileOnInteract, true);
+          window.addEventListener('pointerdown', closeProfileOnInteract, true);
+          window.addEventListener('keydown', closeProfileOnInteract, true);
+          window.addEventListener('wheel', closeProfileOnInteract, true);
+        };
+        openProfile?.addEventListener('click', () => {
+          dd.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          profilePanel?.classList.add('open');
+          addProfileListeners();
+          scheduleProfileClose();
+        });
+        logout?.addEventListener('click', () => {
+          try { localStorage.removeItem('authenticated'); } catch(e) {}
+          location.replace('auth.html');
+        });
+      })();
+    </script>
+  </body>
+</html>
